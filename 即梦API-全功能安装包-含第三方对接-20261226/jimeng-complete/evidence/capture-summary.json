@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "full-backup-20261226-20261226T085522Z",
+  "version": "1.9.7 + account-order-20261212",
+  "captured_at": "2026-12-26T08:56:06Z",
+  "counts": {
+    "active": 0,
+    "accounts": 1,
+    "keys": 2,
+    "jobs": 52,
+    "assets": 71,
+    "receipts": 58,
+    "state_sha256": "d3eaa102f92fd3b487d4f2621be7a14d2666dc54ba7e2affe0eab7096ce877e9"
+  },
+  "private_tree_files": 486,
+  "private_tree_bytes": 1017809668,
+  "offline_images": [
+    {
+      "id": "sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22",
+      "alias": "jimeng-snapshot/image-0:20261226"
+    },
+    {
+      "id": "sha256:bee87dfbc4bc0c6e5136a7e32fd04ab2c18480364434ebae3a40a38480790cca",
+      "alias": "jimeng-snapshot/image-1:20261226"
+    },
+    {
+      "id": "sha256:b2337ad6bad7258a422436f7b1af8a517aa24942d98cc8a424ab388df7407db5",
+      "alias": "jimeng-snapshot/image-2:20261226"
+    },
+    {
+      "id": "sha256:34e04bb6b4bb37d45845842374be0cd181723daffb230849b1984aaeaa96faba",
+      "alias": "jimeng-snapshot/image-3:20261226"
+    }
+  ],
+  "runtime_image": "sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22",
+  "data_relative": "payload/mounts/m0002",
+  "code_relative": "payload/mounts/m0003",
+  "domains": [
+    "api.baby521.com",
+    "jimeng.baby521.com",
+    "www.baby521.com"
+  ],
+  "shared_proxy_other_domains_excluded": true,
+  "active_configuration_changed": false,
+  "production_services_stopped": false,
+  "operation": "/opt/jimeng-api/operations/full-backup-20261226-20261226T085522Z",
+  "remote_archive_sha256": "2d324550562911328653269cbcfd9b5bb757b160c2edb228a37a25ec1fc594ae  /opt/jimeng-api/operations/full-backup-20261226-20261226T085522Z/site-snapshot.jmb\nb1fa9f6eb56450099b0047235bf5fb3a0e83b0cda7cb1b954d058986fa2d37be  /opt/jimeng-api/operations/full-backup-20261226-20261226T085522Z/runtime-images.tar.gz\n"
+}

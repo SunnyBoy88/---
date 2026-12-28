@@ -1,0 +1,345 @@
+{
+  "checked_at": "2026-12-26T08:46:51Z",
+  "services": [
+    {
+      "name": "/jimeng-admin",
+      "image_id": "sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22",
+      "image_name": "ghcr.io/iptag/jimeng-api@sha256:08a20711938cc1ce7167144a6b9509f7c5c3f40ece293f81835c4f4679537114",
+      "image_bytes": 170302118,
+      "image_tags": [
+        "ghcr.io/iptag/jimeng-api:latest"
+      ],
+      "entrypoint": [
+        "node"
+      ],
+      "cmd": [
+        "server.mjs"
+      ],
+      "working_dir": "/gateway",
+      "user": "jimeng",
+      "env_names": [
+        "ADMIN_ORIGIN",
+        "DATA_DIR",
+        "YARN_VERSION",
+        "OFFICIAL_CLI_HOME",
+        "NODE_VERSION",
+        "PORT",
+        "SERVER_PORT",
+        "UPSTREAM_URL",
+        "PATH",
+        "OFFICIAL_CLI_BINARY",
+        "OFFICIAL_CLI_ACCOUNT_ID",
+        "OFFICIAL_CLI_ACTOR_ID",
+        "OFFICIAL_CLI_PROJECT_ID",
+        "OFFICIAL_CLI_SEED_FILE",
+        "BROWSER_SERVICE_TOKEN"
+      ],
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/official-cli/releases/2_0_0_29/dreamina-canvas",
+          "Destination": "/cli-bin/dreamina-canvas",
+          "RW": false,
+          "bytes": 37630136
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/official-cli/private",
+          "Destination": "/cli-home",
+          "RW": true,
+          "bytes": 59077
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/admin/data",
+          "Destination": "/data",
+          "RW": true,
+          "bytes": 977847854
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/admin/releases/admin-20261204-v1",
+          "Destination": "/gateway",
+          "RW": false,
+          "bytes": 904470
+        }
+      ],
+      "ports": {
+        "5200/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "5201"
+          }
+        ]
+      },
+      "networks": [
+        "jimeng-browser-net",
+        "muse-protocol-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.624537499Z",
+      "read_only_root": true,
+      "diff": "A /gateway\nA /cli-home\nA /cli-bin\nA /cli-bin/dreamina-canvas\nA /data\n"
+    },
+    {
+      "name": "/jimeng-label-reader",
+      "image_id": "sha256:bee87dfbc4bc0c6e5136a7e32fd04ab2c18480364434ebae3a40a38480790cca",
+      "image_name": "jimeng-label-reader:20261205-v1",
+      "image_bytes": 3114451806,
+      "image_tags": [
+        "jimeng-label-reader:20261205-v1"
+      ],
+      "entrypoint": null,
+      "cmd": [
+        "node",
+        "/worker/label-reader.mjs"
+      ],
+      "working_dir": "/worker",
+      "user": "1001:65533",
+      "env_names": [
+        "OFFICIAL_CLI_HOME",
+        "OFFICIAL_CLI_BINARY",
+        "OFFICIAL_CLI_ACCOUNT_ID",
+        "OFFICIAL_CLI_ACTOR_ID",
+        "OFFICIAL_CLI_PROJECT_ID",
+        "OFFICIAL_CLI_SEED_FILE",
+        "BROWSER_SERVICE_TOKEN",
+        "PATH",
+        "LANG",
+        "LC_ALL",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD"
+      ],
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/label-reader/cache",
+          "Destination": "/cache",
+          "RW": true,
+          "bytes": 612915
+        }
+      ],
+      "ports": {},
+      "networks": [
+        "jimeng-browser-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.197499278Z",
+      "read_only_root": true,
+      "diff": "A /cache\n"
+    },
+    {
+      "name": "/jimeng-browser-worker",
+      "image_id": "sha256:b2337ad6bad7258a422436f7b1af8a517aa24942d98cc8a424ab388df7407db5",
+      "image_name": "jimeng-browser-transport:20261205-v6",
+      "image_bytes": 2611889426,
+      "image_tags": [
+        "jimeng-browser-transport:20261205-v6"
+      ],
+      "entrypoint": null,
+      "cmd": [
+        "node",
+        "server.mjs"
+      ],
+      "working_dir": "/worker",
+      "user": "pwuser",
+      "env_names": [
+        "BROWSER_SERVICE_TOKEN",
+        "BROWSER_SERVICE_URL",
+        "PORT",
+        "HOME",
+        "PATH",
+        "LANG",
+        "LC_ALL",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD"
+      ],
+      "mounts": [],
+      "ports": {},
+      "networks": [
+        "jimeng-browser-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.009296462Z",
+      "read_only_root": true,
+      "diff": "C /usr\nC /usr/sbin\nA /usr/sbin/docker-init\n"
+    },
+    {
+      "name": "/jimeng-api",
+      "image_id": "sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22",
+      "image_name": "ghcr.io/iptag/jimeng-api@sha256:08a20711938cc1ce7167144a6b9509f7c5c3f40ece293f81835c4f4679537114",
+      "image_bytes": 170302118,
+      "image_tags": [
+        "ghcr.io/iptag/jimeng-api:latest"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "npm",
+        "start"
+      ],
+      "working_dir": "/app",
+      "user": "jimeng",
+      "env_names": [
+        "PATH",
+        "NODE_VERSION",
+        "YARN_VERSION",
+        "SERVER_PORT"
+      ],
+      "mounts": [],
+      "ports": {
+        "5100/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "5100"
+          }
+        ]
+      },
+      "networks": [
+        "bridge",
+        "muse-protocol-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.62257663Z",
+      "read_only_root": false,
+      "diff": "C /home\nC /home/jimeng\nA /home/jimeng/.npm\nA /home/jimeng/.npm/_logs\nA /home/jimeng/.npm/_logs/2026-12-03T17_58_09_722Z-debug-0.log\nA /home/jimeng/.npm/_logs/2026-12-09T07_27_58_777Z-debug-0.log\nA /home/jimeng/.npm/_logs/2026-12-21T13_38_39_810Z-debug-0.log\nA /home/jimeng/.npm/_logs/2026-12-23T04_21_31_451Z-debug-0.log\nA /home/jimeng/.npm/_logs/2026-12-26T07_35_40_461Z-debug-0.log\nA /home/jimeng/.npm/_update-notifier-last-checked\nC /app\nC /app/logs\nA /app/logs/2026-12-04.log\nA /app/logs/2026-12-09.log\nA /app/logs/2026-12-21.log\nA /app/logs/2026-12-23.log\nA /app/logs/2026-12-26.log\nA /app/logs/2026-12-03.log\n"
+    },
+    {
+      "name": "/jimeng-api-extended",
+      "image_id": "sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22",
+      "image_name": "ghcr.io/iptag/jimeng-api@sha256:08a20711938cc1ce7167144a6b9509f7c5c3f40ece293f81835c4f4679537114",
+      "image_bytes": 170302118,
+      "image_tags": [
+        "ghcr.io/iptag/jimeng-api:latest"
+      ],
+      "entrypoint": [
+        "node"
+      ],
+      "cmd": [
+        "/app/dist/index.js"
+      ],
+      "working_dir": "/app",
+      "user": "jimeng",
+      "env_names": [
+        "BROWSER_SERVICE_TOKEN",
+        "BROWSER_SERVICE_URL",
+        "PORT",
+        "PATH",
+        "NODE_VERSION",
+        "YARN_VERSION",
+        "SERVER_PORT"
+      ],
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/jimeng-api/operations/reference-transport-20261205T033801Z/extended-dist",
+          "Destination": "/app/dist",
+          "RW": false,
+          "bytes": 657533
+        }
+      ],
+      "ports": {},
+      "networks": [
+        "jimeng-browser-net",
+        "muse-protocol-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.649175803Z",
+      "read_only_root": true,
+      "diff": ""
+    },
+    {
+      "name": "/muse-protocol-gateway",
+      "image_id": "sha256:34e04bb6b4bb37d45845842374be0cd181723daffb230849b1984aaeaa96faba",
+      "image_name": "nginx:1.28-bookworm",
+      "image_bytes": 192479575,
+      "image_tags": [
+        "nginx:1.28-bookworm"
+      ],
+      "entrypoint": [
+        "/docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "nginx",
+        "-g",
+        "daemon off;"
+      ],
+      "working_dir": "",
+      "user": "",
+      "env_names": [
+        "PATH",
+        "NGINX_VERSION",
+        "NJS_VERSION",
+        "NJS_RELEASE",
+        "PKG_RELEASE",
+        "DYNPKG_RELEASE"
+      ],
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/muse-protocol/gateway/nginx.conf",
+          "Destination": "/etc/nginx/conf.d/default.conf",
+          "RW": false,
+          "bytes": 3243
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Source": "/opt/muse-protocol/tls",
+          "Destination": "/tls",
+          "RW": false,
+          "bytes": 18482
+        }
+      ],
+      "ports": {
+        "443/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "443"
+          }
+        ]
+      },
+      "networks": [
+        "muse-protocol-net"
+      ],
+      "started_at": "2026-12-26T07:35:38.309919601Z",
+      "read_only_root": false,
+      "diff": "C /run\nA /run/nginx.pid\nC /var\nC /var/cache\nC /var/cache/nginx\nA /var/cache/nginx/scgi_temp\nA /var/cache/nginx/uwsgi_temp\nA /var/cache/nginx/client_temp\nA /var/cache/nginx/fastcgi_temp\nA /var/cache/nginx/proxy_temp\nA /tls\n"
+    }
+  ],
+  "gateway": {
+    "version": "1.9.7",
+    "accounts": 1,
+    "keys": 2,
+    "video_jobs": 52,
+    "active_jobs": 0,
+    "active_cli": 0,
+    "assets": 71,
+    "receipts": 58,
+    "projects": 4,
+    "settings": {
+      "maxConcurrent": 66,
+      "accountConcurrency": 100,
+      "cooldownSeconds": 60,
+      "timeoutSeconds": 900,
+      "maxBodyMB": 99,
+      "logRetention": 1000,
+      "mediaRetention": 200,
+      "keepPrompts": true,
+      "maxCreditsPerRequest": 1320,
+      "maxQueuedJobs": 2000,
+      "queueDiskMB": 10240,
+      "intakeConcurrency": 4,
+      "officialAccountConcurrency": 66,
+      "submitWorkers": 6,
+      "videoCacheMB": 10240,
+      "queuePaused": false
+    },
+    "state_bytes": 968369
+  },
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1       120G   45G   76G  37% /\n",
+  "tools": "/usr/bin/tar\n/usr/bin/gzip\n/usr/bin/openssl\n/usr/bin/sha256sum\n/usr/local/bin/docker\n"
+}

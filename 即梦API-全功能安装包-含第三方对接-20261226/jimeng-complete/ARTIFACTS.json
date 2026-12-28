@@ -1,0 +1,172 @@
+{
+  "files": [
+    {
+      "file_name": "crypto.mjs",
+      "relative_path": "crypto.mjs",
+      "bytes": 3347,
+      "sha256": "b2d1111ef34315742cee86afb69b536d4ddd749d0efc39dff5bf50c49c2b25bb"
+    },
+    {
+      "file_name": "audit.json",
+      "relative_path": "evidence/audit.json",
+      "bytes": 10320,
+      "sha256": "3acafabf81faac5fbb42e22e0c56318a13bcc430ec6c496a60852092a7fc0abc"
+    },
+    {
+      "file_name": "capture-summary.json",
+      "relative_path": "evidence/capture-summary.json",
+      "bytes": 1915,
+      "sha256": "5ac6c16d9241dbb28201630150759545471bae0bc74d6eec87883ffbef8549b6"
+    },
+    {
+      "file_name": "commands-before-package.jsonl",
+      "relative_path": "evidence/commands-before-package.jsonl",
+      "bytes": 166604,
+      "sha256": "c7843098312f9e6d32060f632aa8f683363672b33ad061f941fc81c9c538f1c5"
+    },
+    {
+      "file_name": "final-isolated-website-restore.json",
+      "relative_path": "evidence/final-isolated-website-restore.json",
+      "bytes": 1008,
+      "sha256": "2406544b97dbd7a886d25aea266aebad541ad6abeb3acb5d36b115713d146f1d"
+    },
+    {
+      "file_name": "final-restore-installer-output.txt",
+      "relative_path": "evidence/final-restore-installer-output.txt",
+      "bytes": 751,
+      "sha256": "396f6967bb60ebf1f99b193486ea7b4b390ccdaffe6cbe22f55e961b5df68101"
+    },
+    {
+      "file_name": "final-restore-verification.json",
+      "relative_path": "evidence/final-restore-verification.json",
+      "bytes": 3035,
+      "sha256": "4eeafde74cfae4258347b62ad68ca6515e16d058217ee35fde9d5afdde9edfd8"
+    },
+    {
+      "file_name": "final-verifier-correction.patch",
+      "relative_path": "evidence/final-verifier-correction.patch",
+      "bytes": 3871,
+      "sha256": "2f41780bfe94e2ebb284cf6b0fe8eea412c22d289135d548beab7a949b97df48"
+    },
+    {
+      "file_name": "finalize-verification.py",
+      "relative_path": "evidence/finalize-verification.py",
+      "bytes": 7655,
+      "sha256": "c6dcf3368752757324cd82e097d0dd4ad36a78219aa757ecf0252f98d72ec51c"
+    },
+    {
+      "file_name": "isolated-stack-network.patch",
+      "relative_path": "evidence/isolated-stack-network.patch",
+      "bytes": 3955,
+      "sha256": "10c4106793ca6c20806943453627fbe48261f4be7f08558d5e3d9cba9afa6e7a"
+    },
+    {
+      "file_name": "kit-local-tests.json",
+      "relative_path": "evidence/kit-local-tests.json",
+      "bytes": 831,
+      "sha256": "0170220f1c71922b49a0060c89f2cd725b53ada70a82527bcaf0d333237b6e8f"
+    },
+    {
+      "file_name": "smoke-http-transport.patch",
+      "relative_path": "evidence/smoke-http-transport.patch",
+      "bytes": 5561,
+      "sha256": "fb27c2ca164792af0f2c4468af0d7494a186c9db2608f6fea6a6fc506f010f16"
+    },
+    {
+      "file_name": "stack-probe.mjs",
+      "relative_path": "evidence/stack-probe.mjs",
+      "bytes": 1513,
+      "sha256": "8d9dc712341a9d394e78a61e829df8230cc15c05b44b545322e674f0ebc78b80"
+    },
+    {
+      "file_name": "verify-delivered.original.py",
+      "relative_path": "evidence/verify-delivered.original.py",
+      "bytes": 7872,
+      "sha256": "b23ce0b4280bc9161021b1eee2c9e0548f9761ee9db92c4ab71e730082531a8e"
+    },
+    {
+      "file_name": "verify-delivered.py",
+      "relative_path": "evidence/verify-delivered.py",
+      "bytes": 7887,
+      "sha256": "c5db66e58c2e8494ac8c67e4e49935354ba9c66c1181f5ac8402c27091e033d7"
+    },
+    {
+      "file_name": "image-aliases.tsv",
+      "relative_path": "image-aliases.tsv",
+      "bytes": 424,
+      "sha256": "70b8dc959287fcf69d64ad9293837f6c5f2df44e342536d67ee2f9d82768ce6b"
+    },
+    {
+      "file_name": "install.sh",
+      "relative_path": "install.sh",
+      "bytes": 2301,
+      "sha256": "f8122a18aa60e4a379959f6d547eeccbf160e5df0462760911249cce72da0d54"
+    },
+    {
+      "file_name": "restore.mjs",
+      "relative_path": "restore.mjs",
+      "bytes": 5672,
+      "sha256": "f93758fa3be38d792e5b0e0a688d28fd9f4e84ff2d36e227298e88e9a852098c"
+    },
+    {
+      "file_name": "rollback.sh",
+      "relative_path": "rollback.sh",
+      "bytes": 333,
+      "sha256": "be4dfd50fa982d8044680cb3b5b1c71a7a9ffe4ca8041412d6e9b7af4f79c5d4"
+    },
+    {
+      "file_name": "runtime-image.txt",
+      "relative_path": "runtime-image.txt",
+      "bytes": 73,
+      "sha256": "cec4a33e736c3aac43b6e17d3ab2ed59d3f63d187b17632166f871b2fc679ae7"
+    },
+    {
+      "file_name": "runtime-images.tar.gz",
+      "relative_path": "runtime-images.tar.gz",
+      "bytes": 1428182950,
+      "sha256": "b1fa9f6eb56450099b0047235bf5fb3a0e83b0cda7cb1b954d058986fa2d37be"
+    },
+    {
+      "file_name": "site-snapshot.jmb",
+      "relative_path": "site-snapshot.jmb",
+      "bytes": 974256588,
+      "sha256": "2d324550562911328653269cbcfd9b5bb757b160c2edb228a37a25ec1fc594ae"
+    },
+    {
+      "file_name": "smoke-restored.mjs",
+      "relative_path": "smoke-restored.mjs",
+      "bytes": 6080,
+      "sha256": "bebc3205ccfed1208588d8e7a887d98b315812e1eeb70ab9c3451ee1de2f5bd4"
+    },
+    {
+      "file_name": "start-generator.mjs",
+      "relative_path": "start-generator.mjs",
+      "bytes": 5867,
+      "sha256": "6c0cbf62ca94f146a2f177cadde312dd444ba7c36cf37b64eba60b9cca8007aa"
+    },
+    {
+      "file_name": "tree-manifest.mjs",
+      "relative_path": "tree-manifest.mjs",
+      "bytes": 1178,
+      "sha256": "b280e724da0c57f9605019a72da72595f8f918aa8e3547d23e76f8bebd465800"
+    },
+    {
+      "file_name": "verify-kit.mjs",
+      "relative_path": "verify-kit.mjs",
+      "bytes": 4137,
+      "sha256": "95b0dd6b7d41e857ea6fc1463eb02953097a8da354a4d1779f1b4be45a39fd5c"
+    },
+    {
+      "file_name": "备份清单.json",
+      "relative_path": "备份清单.json",
+      "bytes": 2155,
+      "sha256": "a9a3d73608134917a1f4108694d8ea4a983ea03697256ced295948be7cb66412"
+    },
+    {
+      "file_name": "部署与恢复说明.md",
+      "relative_path": "部署与恢复说明.md",
+      "bytes": 7305,
+      "sha256": "761a4504b557303f81851ba72f7a600a24c7f0fb8ee153150fbf9f6b56002a0f"
+    }
+  ]
+}

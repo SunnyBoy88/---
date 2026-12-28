@@ -1,0 +1,22 @@
+--- verify-delivered.original.py
++++ verify-delivered.py
+@@ -37,16 +37,16 @@
+   s.chmod(password_path,0o600)
+  print('VERIFY importing the saved images, decrypting a fresh copy, and checking every restored file',flush=True)
+  output=run('bash '+q(kit+'/install.sh')+' --verify-only '+q(target)+' '+q(password_path))
+- (ROOT/'final-restore-installer-output.txt').write_text(output,encoding='utf-8');rb(ROOT/'restore-installer-output.txt','actual_installer_stdout')
++ (ROOT/'final-restore-installer-output.txt').write_text(output,encoding='utf-8');rb(ROOT/'final-restore-installer-output.txt','actual_installer_stdout')
+  proof=json.loads(node('/kit/restore.mjs','verify /restore'));assert proof['result']=='passed'
+  plan=json.loads(run('cat '+q(target+'/runtime.json'),True));data=target+'/'+plan['data_relative'];run('cp -a '+q(data)+' '+q(op+'/smoke-data-final'))
+  smoke=json.loads(node('/kit/smoke-restored.mjs',extra=[op+'/smoke-data-final:/data']));assert smoke['result']=='passed'and smoke['paid_generations']==0
+- (ROOT/'final-isolated-website-restore.json').write_text(json.dumps(smoke,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');rb(ROOT/'isolated-website-restore.json','restored_website_verification')
++ (ROOT/'final-isolated-website-restore.json').write_text(json.dumps(smoke,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');rb(ROOT/'final-isolated-website-restore.json','restored_website_verification')
+  permissions=op+'/permission-check';run('mkdir -p '+q(permissions));run('cp -p '+q(data+'/state.json')+' '+q(data+'/master.key')+' '+q(permissions+'/'));run('chown --reference='+q(data)+' '+q(permissions));run('chmod --reference='+q(data)+' '+q(permissions))
+  code="const fs=require('fs');const m=fs.readFileSync('/data/master.key');JSON.parse(fs.readFileSync('/data/state.json'));fs.writeFileSync('/data/.backup-permission-check','fixture');fs.unlinkSync('/data/.backup-permission-check');console.log(JSON.stringify({uid:process.getuid(),master_bytes:m.length,read_and_write:true}));"
+  permission=json.loads(run('docker run --rm --network none --read-only --cap-drop ALL --user '+q(plan['containers'][0]['Config']['User'])+' -v '+q(permissions+':/data')+' --entrypoint node '+q(runtime)+' -e '+q(code)));assert permission['read_and_write']and permission['master_bytes']==32
+  source=plan['containers'][0];cli=next(m for m in source['Mounts']if m['Destination']=='/cli-bin/dreamina-canvas');cli_file=target+'/payload/'+next(m['relative']for m in plan['mounts']if m['source']==cli['Source']);version=run('docker run --rm --network none --read-only -v '+q(cli_file+':/cli-bin/dreamina-canvas:ro')+' --entrypoint /cli-bin/dreamina-canvas '+q(runtime)+' --version').strip()
+- proxy=next(image['id']for image in plan['containers']if image['Name']=='/muse-protocol-gateway');run('docker run --rm --network none --read-only --tmpfs /run --tmpfs /var/cache/nginx --tmpfs /tmp -v '+q(target+'/payload/proxy/site.conf:/etc/nginx/conf.d/default.conf:ro')+' -v '+q(target+'/payload/proxy/tls:/tls:ro')+' --entrypoint nginx '+q(proxy)+' -t')
++ proxy=next(image['Image']for image in plan['containers']if image['Name']=='/muse-protocol-gateway');run('docker run --rm --network none --read-only --tmpfs /run --tmpfs /var/cache/nginx --tmpfs /tmp -v '+q(target+'/payload/proxy/site.conf:/etc/nginx/conf.d/default.conf:ro')+' -v '+q(target+'/payload/proxy/tls:/tls:ro')+' --entrypoint nginx '+q(proxy)+' -t')
+  # Start an isolated, labelled fixture, then exercise the supplied rollback script.
+  fixture=op+'/rollback-proof';run('mkdir -p '+q(fixture));fixture_id='jimeng-backup-rollback-'+str(int(time.time()));stop='#!/usr/bin/env bash\nset -euo pipefail\ntest "$(docker inspect --format \'{{index .Config.Labels "jimeng.backup.test"}}\' '+q(fixture_id)+')" = '+q(fixture_id)+'\ndocker rm -f '+q(fixture_id)+'\n'
+  with c.open_sftp()as s:

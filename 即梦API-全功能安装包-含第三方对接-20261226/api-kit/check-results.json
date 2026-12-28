@@ -1,0 +1,76 @@
+{
+  "result": "passed",
+  "mode": "isolated loopback; simulated upstream and media",
+  "paid_generations": 0,
+  "adminChecks": [
+    {
+      "module": "第三方接入",
+      "endpoint": "/admin/api/integration",
+      "http": 200
+    },
+    {
+      "module": "API 密钥",
+      "endpoint": "/admin/api/keys",
+      "http": 200
+    },
+    {
+      "module": "即梦账号池",
+      "endpoint": "/admin/api/accounts",
+      "http": 200
+    },
+    {
+      "module": "模型与对接",
+      "endpoint": "/admin/api/models",
+      "http": 200
+    },
+    {
+      "module": "素材绑定",
+      "endpoint": "/admin/api/reference-assets",
+      "http": 200
+    },
+    {
+      "module": "任务中心",
+      "endpoint": "/admin/api/tasks",
+      "http": 200
+    },
+    {
+      "module": "运行概览",
+      "endpoint": "/admin/api/overview",
+      "http": 200
+    },
+    {
+      "module": "实时日志",
+      "endpoint": "/admin/api/logs",
+      "http": 200
+    },
+    {
+      "module": "媒体资源",
+      "endpoint": "/admin/api/media",
+      "http": 200
+    },
+    {
+      "module": "系统设置",
+      "endpoint": "/admin/api/settings",
+      "http": 200
+    }
+  ],
+  "api": {
+    "paths": 15,
+    "unauthorized": 401,
+    "model_detail": 200,
+    "preflight": 200,
+    "submissions": 2,
+    "unique_mock_generations": 1,
+    "job": "completed",
+    "content_head": 200,
+    "content_range": 206
+  },
+  "test_files": 27,
+  "tests_passed": 151,
+  "tests_failed": 0,
+  "source_sha256": "7eb3e525b021479399c820be3a43934d3021bf1ee41ffa976fcee4f3d55a4c2d",
+  "matching_test_and_app_files": 71,
+  "snapshot_files_verified": 486,
+  "upstream": "local mock; not paid provider acceptance",
+  "application_changed": false
+}

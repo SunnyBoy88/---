@@ -1,0 +1,27 @@
+{
+  "model": "seedance_2.5",
+  "project_id": "project-001",
+  "project_name": "山河有信",
+  "prompt": "@沈知意 在 @云溪村溪边与山道 提起 @竹药篮，镜头缓慢推近。",
+  "seconds": 15,
+  "ratio": "16:9",
+  "resolution": "720p",
+  "functionMode": "omni_reference",
+  "references": [
+    {
+      "type": "image",
+      "name": "沈知意",
+      "url": "https://assets.example.com/character.png"
+    },
+    {
+      "type": "image",
+      "name": "云溪村溪边与山道",
+      "url": "https://assets.example.com/scene.png"
+    },
+    {
+      "type": "image",
+      "name": "竹药篮",
+      "url": "https://assets.example.com/prop.png"
+    }
+  ]
+}

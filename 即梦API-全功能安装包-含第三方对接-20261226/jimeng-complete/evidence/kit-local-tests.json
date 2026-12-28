@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "checks": [
+    "encrypted backup restores byte-identical original data",
+    "wrong password rejects restoration and removes unauthenticated output",
+    "tampered ciphertext rejects restoration",
+    "restored file manifest validates original bytes and hashes",
+    "modified test copy rolls back to the byte-identical original",
+    "optional Compose output escapes dollars without changing stored source values",
+    "Docker-only launcher preserves environment bytes and quotes installation paths"
+  ],
+  "original_sha256": "f23faa41a230d4f1a4dc7b9f0dcb57db416f7dc34b7b42c7a3b306193d69a185",
+  "restored_sha256": "f23faa41a230d4f1a4dc7b9f0dcb57db416f7dc34b7b42c7a3b306193d69a185",
+  "rollback_copy_sha256": "f23faa41a230d4f1a4dc7b9f0dcb57db416f7dc34b7b42c7a3b306193d69a185",
+  "paid_generations": 0
+}

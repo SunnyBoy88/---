@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "network": "none",
+  "official_generation_enabled": false,
+  "paid_generations": 0,
+  "accounts": 1,
+  "api_keys": 2,
+  "video_jobs": 52,
+  "reference_assets": 71,
+  "projects": 4,
+  "submission_receipts": 58,
+  "decrypted_items": 61,
+  "state_sha256": "d3eaa102f92fd3b487d4f2621be7a14d2666dc54ba7e2affe0eab7096ce877e9",
+  "master_key_sha256": "4f4de4b68307c4710f2407abc18dfa4df36f5f69844fde6d2bd2c9be00f8931f",
+  "website_http": 200,
+  "script_http": 200,
+  "website_sha256": "2741899d57169c4c5748969d2720c3a7cd47f1918faa8c216693dcac26d50776",
+  "script_sha256": "9cc5a63e58b33df2cec8ba664fb450f898ee86601a4b9f10756ac6065ddd6f09",
+  "admin_password_hash_preserved": true,
+  "api_key_values_and_hashes_preserved": true,
+  "account_notes_preserved": true,
+  "restored_api_video": {
+    "task": "video_7416cbb7-9e25-498f-b4e0-44f6787f9a74",
+    "query_http": 200,
+    "head_http": 200,
+    "range_http": 206,
+    "range_matches_restored_file": true
+  }
+}

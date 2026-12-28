@@ -1,0 +1,16 @@
+crypto.mjs: OK
+restore.mjs: OK
+start-generator.mjs: OK
+install.sh: OK
+rollback.sh: OK
+runtime-image.txt: OK
+image-aliases.tsv: OK
+site-snapshot.jmb: OK
+runtime-images.tar.gz: OK
+Loaded image ID: sha256:34e04bb6b4bb37d45845842374be0cd181723daffb230849b1984aaeaa96faba
+Loaded image ID: sha256:80559765d4a2f0f47d60cfece95d765a2fd48158129af1b716ff8e7003116a22
+Loaded image ID: sha256:bee87dfbc4bc0c6e5136a7e32fd04ab2c18480364434ebae3a40a38480790cca
+Loaded image ID: sha256:b2337ad6bad7258a422436f7b1af8a517aa24942d98cc8a424ab388df7407db5
+{"result":"passed","files":486,"bytes":1017809668}
+{"id":"jimeng-restored-20261226085606","services":6}
+解密、镜像导入、文件SHA256和启动脚本验证通过；未启动任何正式服务。

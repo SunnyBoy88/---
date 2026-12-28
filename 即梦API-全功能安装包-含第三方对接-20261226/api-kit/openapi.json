@@ -1,0 +1,1817 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "即梦图片与视频 API",
+    "version": "1.9.7",
+    "description": "支持第三方通过 Bearer 密钥接入。模型目录来自当前官方授权；每个模式的参数限制需读取模型详情。异步视频不因重复查询而重新生成。"
+  },
+  "servers": [
+    {
+      "url": "https://api.baby521.com"
+    }
+  ],
+  "paths": {
+    "/v1/models": {
+      "get": {
+        "summary": "获取模型目录与能力参数",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      }
+    },
+    "/v1/projects": {
+      "get": {
+        "summary": "获取当前密钥自己的项目及独立官方画布链接",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      }
+    },
+    "/v1/queue": {
+      "get": {
+        "summary": "读取当前密钥的排队与运行数量，不暴露其他密钥任务",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      }
+    },
+    "/v1/videos/batch": {
+      "post": {
+        "summary": "一次接收最多100个视频任务；逐条返回任务ID或校验错误，不保证官方100路生成",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requests"
+                ],
+                "properties": {
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "seconds": {
+                        "type": "integer",
+                        "description": "具体范围以所选模型的 cli_modes 为准"
+                      },
+                      "duration": {
+                        "type": "integer"
+                      },
+                      "ratio": {
+                        "type": "string",
+                        "example": "16:9"
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "example": "720p"
+                      },
+                      "size": {
+                        "type": "string",
+                        "example": "1280x720"
+                      },
+                      "functionMode": {
+                        "type": "string",
+                        "enum": [
+                          "first_last_frames",
+                          "omni_reference"
+                        ]
+                      },
+                      "references": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "type"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "image",
+                                "video",
+                                "audio"
+                              ]
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "file_field": {
+                              "type": "string",
+                              "description": "对应本次 multipart 上传文件字段"
+                            }
+                          }
+                        }
+                      },
+                      "project_id": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                      },
+                      "project_name": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                      },
+                      "metadata": {
+                        "type": "object",
+                        "properties": {
+                          "project_id": {
+                            "type": "string"
+                          },
+                          "project_name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "requests": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "prompt"
+                      ],
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "seconds": {
+                          "type": "integer",
+                          "description": "具体范围以所选模型的 cli_modes 为准"
+                        },
+                        "duration": {
+                          "type": "integer"
+                        },
+                        "ratio": {
+                          "type": "string",
+                          "example": "16:9"
+                        },
+                        "resolution": {
+                          "type": "string",
+                          "example": "720p"
+                        },
+                        "size": {
+                          "type": "string",
+                          "example": "1280x720"
+                        },
+                        "functionMode": {
+                          "type": "string",
+                          "enum": [
+                            "first_last_frames",
+                            "omni_reference"
+                          ]
+                        },
+                        "references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "type"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "image",
+                                  "video",
+                                  "audio"
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "file_field": {
+                                "type": "string",
+                                "description": "对应本次 multipart 上传文件字段"
+                              }
+                            }
+                          }
+                        },
+                        "project_id": {
+                          "type": "string",
+                          "maxLength": 160,
+                          "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                        },
+                        "project_name": {
+                          "type": "string",
+                          "maxLength": 160,
+                          "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "properties": {
+                            "project_id": {
+                              "type": "string"
+                            },
+                            "project_name": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string"
+            },
+            "description": "同一批次重试时保持不变；每个子任务独立去重。"
+          }
+        ]
+      }
+    },
+    "/v1/models/{model}": {
+      "get": {
+        "summary": "读取某个模型及其精确模式限制",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "model",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/videos/validate": {
+      "post": {
+        "summary": "免费检查视频参数与素材绑定，不报价、不生成、不占每日生成次数",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image",
+                            "video",
+                            "audio"
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "file_field": {
+                          "type": "string",
+                          "description": "对应本次 multipart 上传文件字段"
+                        }
+                      }
+                    }
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "project_id": {
+                        "type": "string"
+                      },
+                      "project_name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "string",
+                    "description": "JSON数组文本"
+                  },
+                  "image_file_1": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "image_file_2": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "string",
+                    "description": "可选的JSON对象文本，含 project_id/project_name。"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "summary": "异步接收并加密持久保存视频任务；可100个并发提交，按可用官方额度调度",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Video"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": "同一密钥、相同参数与此值只创建一个任务；不要为超时重试更换此值"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image",
+                            "video",
+                            "audio"
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "file_field": {
+                          "type": "string",
+                          "description": "对应本次 multipart 上传文件字段"
+                        }
+                      }
+                    }
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "project_id": {
+                        "type": "string"
+                      },
+                      "project_name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "string",
+                    "description": "JSON数组文本"
+                  },
+                  "image_file_1": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "image_file_2": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "string",
+                    "description": "可选的JSON对象文本，含 project_id/project_name。"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "列出当前密钥自己的任务",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      }
+    },
+    "/v1/videos/{id}/cancel": {
+      "post": {
+        "summary": "取消当前密钥尚未派发的排队任务；已提交官方的任务不可用此接口取消",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/videos/{id}": {
+      "get": {
+        "summary": "查询原任务，不重复生成",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Video"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/videos/{id}/content": {
+      "get": {
+        "summary": "下载视频；支持Range和短期签名链接",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Range",
+            "schema": {
+              "type": "string"
+            },
+            "example": "bytes=0-1023"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "完整视频",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "部分视频字节"
+          },
+          "404": {
+            "description": "任务不存在或不属于此密钥"
+          }
+        }
+      },
+      "head": {
+        "summary": "读取视频大小与类型",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "媒体响应头"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/videos/generations": {
+      "post": {
+        "summary": "同步等待视频；较长任务推荐使用异步接口",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image",
+                            "video",
+                            "audio"
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "file_field": {
+                          "type": "string",
+                          "description": "对应本次 multipart 上传文件字段"
+                        }
+                      }
+                    }
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "project_id": {
+                        "type": "string"
+                      },
+                      "project_name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "description": "具体范围以所选模型的 cli_modes 为准"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "720p"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1280x720"
+                  },
+                  "functionMode": {
+                    "type": "string",
+                    "enum": [
+                      "first_last_frames",
+                      "omni_reference"
+                    ]
+                  },
+                  "references": {
+                    "type": "string",
+                    "description": "JSON数组文本"
+                  },
+                  "image_file_1": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "image_file_2": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "第三方项目的稳定编号；同一API密钥下，一个项目只写入自己的官方画布。"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "description": "项目显示名称，例如山河有信。新项目自动创建独立画布。"
+                  },
+                  "metadata": {
+                    "type": "string",
+                    "description": "可选的JSON对象文本，含 project_id/project_name。"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images/generations": {
+      "post": {
+        "summary": "生成图片",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string"
+                  },
+                  "ratio": {
+                    "type": "string"
+                  },
+                  "resolution": {
+                    "type": "string"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "url",
+                      "b64_json"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images/edits": {
+      "post": {
+        "summary": "图片编辑；与 compositions 共用图生图流程",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt",
+                  "image"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "ratio": {
+                    "type": "string"
+                  },
+                  "resolution": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images/compositions": {
+      "post": {
+        "summary": "图生图；支持图片文件或 references URL 数组",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        }
+      }
+    },
+    "/v1/images/jobs/{id}": {
+      "get": {
+        "summary": "图片同步等待超时后查询原任务",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不正确；不会提交生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "官方报价超过批准积分上限"
+          },
+          "429": {
+            "description": "额度或并发已满"
+          },
+          "502": {
+            "description": "上游暂不可用；检查原任务后再决定下一步"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "控制台签发的 sk- API 密钥；不要填写账号Cookie"
+      }
+    },
+    "schemas": {
+      "Video": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "in_progress",
+              "completed",
+              "failed"
+            ]
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "generation_submitted": {
+            "type": "boolean"
+          },
+          "quota_consumed": {
+            "type": "boolean"
+          },
+          "issue": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
